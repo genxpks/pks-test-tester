@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Artist;
+use App\Models\Category;
 use App\Models\Song;
 use Illuminate\Http\Request;
 
@@ -14,7 +16,15 @@ class HomeController extends Controller
             ->limit(16)
             ->get();
 
-        return view('home', compact('songs'));
+        $trendingSongs = Song::with(['artist', 'category'])
+            ->orderByDesc('views')
+            ->limit(6)
+            ->get();
+
+        $categories = Category::withCount('songs')->orderBy('category')->get();
+        $artists = Artist::orderBy('id')->limit(6)->get();
+
+        return view('home', compact('songs', 'trendingSongs', 'categories', 'artists'));
     }
 
     public function about()
@@ -37,4 +47,3 @@ class HomeController extends Controller
         return view('contact');
     }
 }
-
