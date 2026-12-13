@@ -2,15 +2,13 @@
 
 @section('title', 'Music - Music Website')
 
-@push('styles')
-<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/music.css') }}">
-@endpush
-
 @section('content')
-<div class="music-container">
+<div class="sw-container">
     <div class="section-header">
-        <h2 class="section-title">Explore Music</h2>
-        <p class="section-description">Discover your next favorite songs from our collection ({{ $total }} tracks)</p>
+        <div>
+            <h2 class="section-title">Explore Music</h2>
+            <p class="section-description">Discover your next favorite songs from our collection ({{ $total }} tracks)</p>
+        </div>
     </div>
 
     <div class="music-content">

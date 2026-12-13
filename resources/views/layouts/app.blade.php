@@ -7,7 +7,6 @@
     <title>@yield('title', 'SoundWave - Music Website')</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/soundwave-ui.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/music-card.css') }}">
     @stack('styles')
 </head>
 <body>
@@ -62,12 +61,12 @@
 
     <main>
         @if(session('success'))
-            <div class="alert" style="background:#d4edda;color:#155724;padding:10px 16px;margin:10px auto;max-width:1100px;border-radius:6px;">
+            <div class="sw-alert sw-alert-success">
                 {{ session('success') }}
             </div>
         @endif
         @if(session('error'))
-            <div class="alert" style="background:#f8d7da;color:#721c24;padding:10px 16px;margin:10px auto;max-width:1100px;border-radius:6px;">
+            <div class="sw-alert sw-alert-error">
                 {{ session('error') }}
             </div>
         @endif

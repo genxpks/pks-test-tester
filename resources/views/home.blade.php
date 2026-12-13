@@ -2,10 +2,6 @@
 
 @section('title', 'Home - Music Website')
 
-@push('styles')
-<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/home.css') }}">
-@endpush
-
 @section('content')
 <section class="hero-section">
     <div class="hero-container">

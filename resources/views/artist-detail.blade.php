@@ -2,32 +2,30 @@
 
 @section('title', ($artist->name ?? 'Artist') . ' - Music Website')
 
-@push('styles')
-<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/artist-detail.css') }}">
-@endpush
-
 @section('content')
-<div style="max-width:1100px;margin:24px auto;padding:0 20px;">
+<div class="sw-container">
     @if($artist)
-        <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;background:#fff;padding:24px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-            <img src="{{ asset($artist->image) }}" alt="{{ $artist->name }}" style="width:200px;height:200px;object-fit:cover;border-radius:50%;">
+        <div class="sw-panel" style="display:flex;gap:28px;flex-wrap:wrap;align-items:center;">
+            <img src="{{ asset($artist->image) }}" alt="{{ $artist->name }}" style="width:180px;height:180px;object-fit:cover;border-radius:50%;border:3px solid var(--sw-accent);">
             <div style="flex:1;min-width:240px;">
-                <h1>{{ $artist->name }}</h1>
-                <p style="color:#555;line-height:1.6;">{{ $artist->bio }}</p>
+                <span style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--sw-accent);font-weight:600;">Artist Profile</span>
+                <h1 style="font-family:'Righteous',sans-serif;margin:4px 0 10px;">{{ $artist->name }}</h1>
+                <p style="color:#cbd5e1;max-width:65ch;margin:0;">{{ $artist->bio }}</p>
             </div>
         </div>
 
-        <h2 style="margin:24px 0 12px;">Songs by {{ $artist->name }}</h2>
+        <div class="section-header" style="margin-top:32px;">
+            <h2 class="section-title">Songs by {{ $artist->name }}</h2>
+        </div>
         <div class="songs-grid">
             @forelse($songs as $song)
                 @include('partials.music-card', ['song' => $song])
             @empty
-                <p>No songs found for this artist.</p>
+                <p style="color:var(--sw-muted);">No songs found for this artist.</p>
             @endforelse
         </div>
     @else
-        <p>Artist not found.</p>
+        <div class="sw-panel"><p>Artist not found.</p></div>
     @endif
 </div>
 @endsection
-

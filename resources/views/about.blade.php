@@ -2,16 +2,14 @@
 
 @section('title', 'About Us - Music Website')
 
-@push('styles')
-<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/about.css') }}">
-@endpush
-
 @section('content')
-<div style="max-width:1000px;margin:30px auto;padding:24px;background:#fff;border-radius:12px;">
-    <h1>About SoundWave</h1>
-    <p>Welcome to SoundWave Music — your modern platform for discovering independent artists, curated genres, and high-quality audio streaming.</p>
-    <h3>Our Story</h3>
-    <p>Built to connect listeners and creators through seamless audio discovery, favorites management, and community feedback.</p>
+<div class="sw-container" style="max-width:920px;">
+    <div class="sw-panel">
+        <span style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--sw-accent);font-weight:600;">About SoundWave</span>
+        <h1 style="font-family:'Righteous',sans-serif;margin:6px 0 14px;">Independent Music, Built for Listeners</h1>
+        <p style="color:#cbd5e1;max-width:65ch;">Welcome to SoundWave Music — a curated audio platform connecting independent artists, genres, and listeners with clean streaming and community feedback.</p>
+        <h3 style="margin-top:24px;">Our Mission</h3>
+        <p style="color:var(--sw-muted);max-width:65ch;">Deliver fast music discovery, curated collections, and direct downloads in a distraction-free studio interface.</p>
+    </div>
 </div>
 @endsection
-

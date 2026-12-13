@@ -3,22 +3,28 @@
 @section('title', 'Artists - Music Website')
 
 @section('content')
-<div style="max-width:1200px;margin:24px auto;padding:0 20px;">
-    <h2 class="section-title">Featured Artists</h2>
-    <div class="songs-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:16px;">
+<div class="sw-container">
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">Featured Artists</h2>
+            <p class="section-description">Explore creators and performers across all genres</p>
+        </div>
+    </div>
+
+    <div class="songs-grid">
         @forelse($artists as $artist)
-            <div class="music-card" style="text-align:center;padding:12px;">
-                <a href="{{ url('/artist-detail/' . $artist->id) }}">
-                    <img src="{{ asset($artist->image) }}" alt="{{ $artist->name }}" style="width:100%;height:200px;object-fit:cover;border-radius:8px;">
+            <div class="music-card" style="text-align:center;padding:18px;">
+                <a href="{{ url('/artist-detail/' . $artist->id) }}" style="display:block;margin:0 auto 12px;width:140px;height:140px;">
+                    <img src="{{ asset($artist->image) }}" alt="{{ $artist->name }}" style="width:140px;height:140px;object-fit:cover;border-radius:50%;border:2px solid var(--sw-border-strong);">
                 </a>
-                <h3 class="card-title" style="margin-top:10px;">
+                <h3 class="card-title">
                     <a href="{{ url('/artist-detail/' . $artist->id) }}">{{ $artist->name }}</a>
                 </h3>
+                <div class="card-subtitle">{{ \Illuminate\Support\Str::limit($artist->bio, 48) }}</div>
             </div>
         @empty
-            <p>No artists found.</p>
+            <p style="color:var(--sw-muted);">No artists found.</p>
         @endforelse
     </div>
 </div>
 @endsection
-

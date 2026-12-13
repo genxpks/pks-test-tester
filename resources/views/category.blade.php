@@ -2,15 +2,13 @@
 
 @section('title', ($name ?? 'Category') . ' - Music Website')
 
-@push('styles')
-<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/category.css') }}">
-@endpush
-
 @section('content')
-<div class="category-container" style="max-width:1200px;margin:20px auto;padding:0 20px;">
-    <div class="category-header" style="margin-bottom:20px;">
-        <h2>Category: {{ $name }}</h2>
-        <p>{{ $songs->count() }} Songs &bull; {{ $totalViews }} Total Views</p>
+<div class="sw-container">
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">Category: {{ $name }}</h2>
+            <p class="section-description" style="font-variant-numeric:tabular-nums;">{{ $songs->count() }} Songs &bull; {{ number_format($totalViews) }} Total Views</p>
+        </div>
     </div>
 
     @if($songs->isNotEmpty())
@@ -20,8 +18,7 @@
             @endforeach
         </div>
     @else
-        <div class="m-2">No songs found</div>
+        <div class="sw-panel"><p style="margin:0;color:var(--sw-muted);">No songs found</p></div>
     @endif
 </div>
 @endsection
-
