@@ -63,6 +63,10 @@
             @endif
 
             @yield('content')
+
+            <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#64748b;text-align:center;">
+                &copy; 2026 Bản quyền tại PKS (Công ty TNHH Công nghệ &amp; Giáo dục PKS)
+            </footer>
         </main>
     </div>
 </body>

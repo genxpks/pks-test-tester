@@ -96,7 +96,7 @@
             <div class="footer-col">
                 <h3>Connect With Us</h3>
                 <p>Email: contact@pkstech.com.vn</p>
-                <p>&copy; {{ date('Y') }} SoundWave Music</p>
+                <p>&copy; 2026 Bản quyền tại PKS (PKSTech)</p>
             </div>
         </div>
     </footer>
