@@ -49,6 +49,26 @@
     </div>
 </section>
 
+<!-- Browse by Country -->
+<section class="sw-container">
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">Browse by Country</h2>
+            <p class="section-description">Explore music by region &amp; culture</p>
+        </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        @foreach($countries as $ct)
+            <a href="{{ url('/music?country=' . urlencode($ct->country)) }}" class="filter-item" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;font-size:14px;">
+                <i class="fas fa-globe-asia" style="color:var(--sw-accent);"></i>
+                <span>{{ $ct->country }}</span>
+                <span style="opacity:0.7;font-size:12px;">({{ $ct->total }})</span>
+            </a>
+        @endforeach
+    </div>
+</section>
+
 <!-- Vibrant Browse by Genre Tiles -->
 @php
     $genreGradients = [

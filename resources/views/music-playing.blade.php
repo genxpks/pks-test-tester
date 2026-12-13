@@ -12,7 +12,7 @@
             </div>
             <div style="flex:1;min-width:260px;">
                 <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(249,115,22,0.18);color:#fdba74;font-size:12px;font-weight:600;margin-bottom:10px;">
-                    {{ $song->category->category ?? 'Unknown' }}
+                    {{ $song->category->category ?? 'Unknown' }} &bull; {{ $song->country ?? 'US-UK' }}
                 </span>
                 <h1 class="music-title" style="font-family:'Righteous',sans-serif;font-size:32px;margin:0 0 6px 0;">{{ $song->title }}</h1>
                 <p style="color:var(--sw-muted);margin:4px 0;">Artist: <strong style="color:var(--sw-text);">{{ $song->artist->name ?? 'Unknown' }}</strong></p>

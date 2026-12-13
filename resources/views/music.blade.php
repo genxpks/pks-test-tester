@@ -13,14 +13,36 @@
 
     <div class="music-content">
         <div class="music-filter">
-            <a href="{{ url('/music') }}" class="filter-item {{ empty($search) ? 'active' : '' }}">All Tracks</a>
+            <a href="{{ url('/music') }}" class="filter-item {{ empty($search) && empty($country) && empty($categoryFilter) ? 'active' : '' }}">All Tracks</a>
             <div class="filter-item">Popular</div>
             <div class="filter-item">New Releases</div>
             <div class="filter-item">Trending</div>
-            <form method="get" action="{{ url('/music') }}" class="search-box">
+            <form method="get" action="{{ url('/music') }}" class="search-box" style="gap:8px;">
                 <i class="fas fa-search"></i>
-                <input type="text" name="search" placeholder="Tìm kiếm bài hát, nghệ sĩ hoặc lời bài hát..." value="{{ $search }}">
+                <input type="text" name="search" placeholder="Tìm bài hát, nghệ sĩ, lyrics..." value="{{ $search }}">
+                @if(!empty($country))
+                    <input type="hidden" name="country" value="{{ $country }}">
+                @endif
+                @if(!empty($categoryFilter))
+                    <input type="hidden" name="category" value="{{ $categoryFilter }}">
+                @endif
             </form>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center;">
+            <span style="font-size:12.5px;color:var(--sw-muted);margin-right:4px;"><i class="fas fa-globe"></i> Quốc gia:</span>
+            <a href="{{ url('/music' . (!empty($categoryFilter) ? '?category=' . $categoryFilter : '')) }}" class="filter-item {{ empty($country) ? 'active' : '' }}">Tất cả</a>
+            @foreach($countries as $ct)
+                <a href="{{ url('/music?country=' . urlencode($ct) . (!empty($categoryFilter) ? '&category=' . $categoryFilter : '')) }}" class="filter-item {{ $country === $ct ? 'active' : '' }}">{{ $ct }}</a>
+            @endforeach
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;align-items:center;">
+            <span style="font-size:12.5px;color:var(--sw-muted);margin-right:4px;"><i class="fas fa-tags"></i> Thể loại:</span>
+            <a href="{{ url('/music' . (!empty($country) ? '?country=' . urlencode($country) : '')) }}" class="filter-item {{ empty($categoryFilter) ? 'active' : '' }}">Tất cả</a>
+            @foreach($categories as $cat)
+                <a href="{{ url('/music?category=' . $cat->id . (!empty($country) ? '&country=' . urlencode($country) : '')) }}" class="filter-item {{ (string)$categoryFilter === (string)$cat->id ? 'active' : '' }}">{{ $cat->category }}</a>
+            @endforeach
         </div>
 
         @if(!empty($search))

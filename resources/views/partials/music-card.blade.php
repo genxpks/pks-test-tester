@@ -14,6 +14,7 @@
         <div class="card-subtitle">{{ $song->artist->name ?? 'Unknown' }}</div>
         <div class="card-meta" style="font-size:12px;color:#777;margin-top:4px;">
             <span>{{ $song->category->category ?? 'Unknown' }}</span> &bull;
+            <span>{{ $song->country ?? 'US-UK' }}</span> &bull;
             <span>{{ $song->views }} views</span>
         </div>
     </div>

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Artist extends Model
 {
-    protected $fillable = ['name', 'bio', 'user_id', 'image'];
+    protected $fillable = ['name', 'bio', 'country', 'user_id', 'image'];
 
     public function songs()
     {

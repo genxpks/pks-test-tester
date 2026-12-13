@@ -46,6 +46,10 @@ class DatabaseSeeder extends Seeder
             ['id' => 10, 'category' => 'Ballad Việt', 'disabled' => false],
             ['id' => 11, 'category' => 'Rap Việt', 'disabled' => false],
             ['id' => 12, 'category' => 'Bolero / Trữ Tình', 'disabled' => false],
+            ['id' => 13, 'category' => 'K-Pop', 'disabled' => false],
+            ['id' => 14, 'category' => 'J-Pop', 'disabled' => false],
+            ['id' => 15, 'category' => 'Acoustic', 'disabled' => false],
+            ['id' => 16, 'category' => 'EDM', 'disabled' => false],
         ];
         foreach ($categories as $c) {
             Category::create($c);
@@ -79,6 +83,14 @@ class DatabaseSeeder extends Seeder
             ['id' => 25, 'name' => 'tlinh', 'bio' => 'Nữ nghệ sĩ Gen Z nổi bật ở dòng nhạc R&B, Hip-Hop và Rap Việt.', 'user_id' => 1, 'image' => 'uploads/vpop_tlinh.jpg'],
         ];
         foreach ($artists as $a) {
+            if (!isset($a['country'])) {
+                $a['country'] = match (true) {
+                    $a['id'] >= 16 => 'Việt Nam',
+                    $a['id'] === 1 => 'Châu Phi',
+                    $a['id'] === 12 => 'Châu Âu',
+                    default => 'US-UK',
+                };
+            }
             Artist::create($a);
         }
 
@@ -146,8 +158,20 @@ class DatabaseSeeder extends Seeder
             ['id' => 60, 'title' => 'Em Gái Mưa', 'artist_id' => 17, 'category_id' => 10, 'image' => 'uploads/vpop_erik.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 93, 'slug' => 'em-gai-mua', 'featured' => false, 'lyrics' => 'Mưa trôi cả bầu trời nắng, trượt theo những nỗi buồn.'],
             ['id' => 61, 'title' => 'Tình Đầu Quá Chén', 'artist_id' => 22, 'category_id' => 9, 'image' => 'uploads/vpop_amee.jpg', 'file' => 'uploads/corrupted_vpop.mp3', 'views' => 67, 'slug' => 'tinh-dau-qua-chen', 'featured' => false, 'lyrics' => 'Tình đầu như ly rượu đầy khiến ta say quên lối về.'],
             ['id' => 62, 'title' => 'Duyên Phận (Bolero)', 'artist_id' => 19, 'category_id' => 12, 'image' => 'uploads/vpop_trucnhan.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 84, 'slug' => 'duyen-phan-bolero', 'featured' => false, 'lyrics' => 'Phận là con gái chưa một lần yêu ai nhìn về tương lai.'],
+            ['id' => 63, 'title' => 'Seoul Neon', 'artist_id' => 4, 'category_id' => 13, 'country' => 'Hàn Quốc', 'image' => 'uploads/song_neon.jpg', 'file' => 'uploads/SoundHelix-Song-2.mp3', 'views' => 126, 'slug' => 'seoul-neon', 'featured' => true, 'lyrics' => 'Dancing under Seoul neon lights all night long.'],
+            ['id' => 64, 'title' => 'Starlight Seoul', 'artist_id' => 13, 'category_id' => 13, 'country' => 'Hàn Quốc', 'image' => 'uploads/song_starlight.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 98, 'slug' => 'starlight-seoul', 'featured' => false, 'lyrics' => 'Shining bright like a K-Pop starlight.'],
+            ['id' => 65, 'title' => 'Tokyo Midnight', 'artist_id' => 8, 'category_id' => 14, 'country' => 'Nhật Bản', 'image' => 'uploads/song_midnight.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 114, 'slug' => 'tokyo-midnight', 'featured' => true, 'lyrics' => 'Walking through Shibuya under Tokyo midnight rain.'],
+            ['id' => 66, 'title' => 'Sakura Breeze', 'artist_id' => 15, 'category_id' => 14, 'country' => 'Nhật Bản', 'image' => 'uploads/song_velvet.jpg', 'file' => 'uploads/Yiruma - River Flows in You.mp3', 'views' => 79, 'slug' => 'sakura-breeze', 'featured' => false, 'lyrics' => 'Cherry blossoms drifting in the spring breeze.'],
         ];
         foreach ($songs as $s) {
+            if (!isset($s['country'])) {
+                $s['country'] = match (true) {
+                    $s['id'] >= 37 && $s['id'] <= 62 => 'Việt Nam',
+                    in_array($s['artist_id'], [1], true) => 'Châu Phi',
+                    in_array($s['artist_id'], [12], true) => 'Châu Âu',
+                    default => 'US-UK',
+                };
+            }
             Song::create(array_merge(['user_id' => 1], $s));
         }
 

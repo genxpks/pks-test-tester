@@ -6,6 +6,7 @@ use App\Models\Artist;
 use App\Models\Category;
 use App\Models\Song;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
@@ -23,8 +24,12 @@ class HomeController extends Controller
 
         $categories = Category::withCount('songs')->orderBy('category')->get();
         $artists = Artist::orderBy('id')->limit(6)->get();
+        $countries = Song::select('country', DB::raw('COUNT(*) as total'))
+            ->groupBy('country')
+            ->orderByDesc('total')
+            ->get();
 
-        return view('home', compact('songs', 'trendingSongs', 'categories', 'artists'));
+        return view('home', compact('songs', 'trendingSongs', 'categories', 'artists', 'countries'));
     }
 
     public function about()

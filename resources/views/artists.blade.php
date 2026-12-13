@@ -20,6 +20,7 @@
                 <h3 class="card-title">
                     <a href="{{ url('/artist-detail/' . $artist->id) }}">{{ $artist->name }}</a>
                 </h3>
+                <div style="font-size:12px;color:var(--sw-accent);font-weight:600;margin-bottom:4px;">{{ $artist->country ?? 'US-UK' }}</div>
                 <div class="card-subtitle">{{ \Illuminate\Support\Str::limit($artist->bio, 48) }}</div>
             </div>
         @empty

@@ -63,6 +63,7 @@ class AdminController extends Controller
                 'user_id' => auth()->id() ?? 1,
                 'artist_id' => $request->input('artist_id'),
                 'category_id' => $request->input('category_id'),
+                'country' => $request->input('country', 'Việt Nam'),
                 'image' => 'uploads/' . $imgName,
                 'file' => 'uploads/' . $audioName,
                 'slug' => Str::slug($request->input('title')),
@@ -93,6 +94,7 @@ class AdminController extends Controller
             $song->title = trim($request->input('title'));
             $song->artist_id = $request->input('artist_id');
             $song->category_id = $request->input('category_id');
+            $song->country = $request->input('country', $song->country);
             $song->featured = (bool) $request->input('featured', false);
             $song->lyrics = $request->input('lyrics');
 

@@ -14,7 +14,7 @@
         <table class="admin-table">
             <thead>
                 <tr>
-                    <th>ID</th><th>Cover</th><th>Title</th><th>Artist</th><th>Category</th><th>Views</th><th>Featured</th><th>Action</th>
+                    <th>ID</th><th>Cover</th><th>Title</th><th>Artist</th><th>Category</th><th>Country</th><th>Views</th><th>Featured</th><th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -25,6 +25,7 @@
                         <td><strong>{{ $song->title }}</strong></td>
                         <td>{{ $song->artist->name ?? 'Unknown' }}</td>
                         <td><span class="badge badge-neutral">{{ $song->category->category ?? 'Unknown' }}</span></td>
+                        <td><span class="badge badge-info">{{ $song->country ?? 'US-UK' }}</span></td>
                         <td>{{ number_format($song->views) }}</td>
                         <td>
                             @if($song->featured)

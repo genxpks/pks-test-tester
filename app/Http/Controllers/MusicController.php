@@ -16,6 +16,8 @@ class MusicController extends Controller
         $page = max(1, (int) $request->query('page', 1));
         $offset = ($page - 1) * $limit;
         $search = trim((string) $request->query('search', ''));
+        $country = trim((string) $request->query('country', ''));
+        $categoryFilter = trim((string) $request->query('category', ''));
 
         $baseQuery = Song::with(['artist', 'category'])->join('artists', 'songs.artist_id', '=', 'artists.id')
             ->select('songs.*');
@@ -29,17 +31,31 @@ class MusicController extends Controller
             });
         }
 
+        if ($country !== '') {
+            $baseQuery->where('songs.country', $country);
+        }
+
+        if ($categoryFilter !== '') {
+            $baseQuery->where('songs.category_id', (int) $categoryFilter);
+        }
+
         $total = (clone $baseQuery)->count();
         $songs = $baseQuery->orderByDesc('songs.views')
             ->offset($offset)
             ->limit($limit)
             ->get();
 
+        $countries = Song::select('country')->distinct()->orderBy('country')->pluck('country');
+        $categories = Category::orderBy('category')->get();
+
         $totalPages = max(1, (int) ceil($total / $limit));
         $prevPage = $page - 1;
         $nextPage = $page + 1;
 
-        return view('music', compact('songs', 'search', 'page', 'totalPages', 'prevPage', 'nextPage', 'total'));
+        return view('music', compact(
+            'songs', 'search', 'country', 'categoryFilter', 'countries', 'categories',
+            'page', 'totalPages', 'prevPage', 'nextPage', 'total'
+        ));
     }
 
     public function search(Request $request)

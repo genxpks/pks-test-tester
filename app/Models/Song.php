@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Song extends Model
 {
     protected $fillable = [
-        'title', 'user_id', 'artist_id', 'category_id',
+        'title', 'user_id', 'artist_id', 'category_id', 'country',
         'image', 'file', 'views', 'slug', 'featured', 'lyrics',
     ];
 

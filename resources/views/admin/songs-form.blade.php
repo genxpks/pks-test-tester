@@ -35,6 +35,15 @@
             </select>
         </div>
 
+        <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country" class="admin-input" required>
+                @foreach(['Việt Nam', 'US-UK', 'Hàn Quốc', 'Nhật Bản', 'Châu Phi', 'Châu Âu'] as $ct)
+                    <option value="{{ $ct }}" {{ old('country', $song->country ?? 'Việt Nam') == $ct ? 'selected' : '' }}>{{ $ct }}</option>
+                @endforeach
+            </select>
+        </div>
+
         <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;">
             <input type="checkbox" name="featured" value="1" {{ old('featured', $song->featured ?? false) ? 'checked' : '' }}> Mark as Featured
         </label>
