@@ -1,27 +1,42 @@
 @extends('admin.layout')
 
 @section('title', 'Categories - Admin')
+@section('page-title', 'Manage Categories')
 
 @section('content')
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-    <h3>Categories</h3>
-    <a href="{{ url('/admin/categories/add') }}"><button class="btn bg-purple">Add New</button></a>
-</div>
+<div class="admin-card">
+    <div class="admin-card-header">
+        <h3>Categories ({{ $categories->count() }})</h3>
+        <a href="{{ url('/admin/categories/add') }}" class="btn-admin btn-primary"><i class="fas fa-plus"></i> Add New</a>
+    </div>
 
-<table class="table">
-    <tr>
-        <th>ID</th><th>Category</th><th>Active</th><th>Action</th>
-    </tr>
-    @foreach($categories as $cat)
-        <tr>
-            <td>{{ $cat->id }}</td>
-            <td>{{ $cat->category }}</td>
-            <td>{{ $cat->disabled ? 'No' : 'Yes' }}</td>
-            <td>
-                <a href="{{ url('/admin/categories/edit/' . $cat->id) }}"><button class="btn bg-blue">Edit</button></a>
-                <a href="{{ url('/admin/categories/delete/' . $cat->id) }}"><button class="btn bg-red">Delete</button></a>
-            </td>
-        </tr>
-    @endforeach
-</table>
+    <div class="admin-table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th><th>Category</th><th>Status</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($categories as $cat)
+                    <tr>
+                        <td>#{{ $cat->id }}</td>
+                        <td><strong>{{ $cat->category }}</strong></td>
+                        <td>
+                            @if($cat->disabled)
+                                <span class="badge badge-danger">Disabled</span>
+                            @else
+                                <span class="badge badge-success">Active</span>
+                            @endif
+                        </td>
+                        <td style="white-space:nowrap;">
+                            <a href="{{ url('/admin/categories/edit/' . $cat->id) }}" class="btn-admin btn-primary" style="padding:6px 10px;min-height:30px;">Edit</a>
+                            <a href="{{ url('/admin/categories/delete/' . $cat->id) }}" class="btn-admin btn-danger" style="padding:6px 10px;min-height:30px;">Delete</a>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+</div>
 @endsection

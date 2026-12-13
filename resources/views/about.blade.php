@@ -14,3 +14,4 @@
     <p>Built to connect listeners and creators through seamless audio discovery, favorites management, and community feedback.</p>
 </div>
 @endsection
+

@@ -31,3 +31,4 @@ class CommentController extends Controller
         return redirect('/music-playing/' . $song->slug)->with('success', 'Comment posted.');
     }
 }
+

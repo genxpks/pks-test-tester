@@ -42,3 +42,4 @@ class ApiController extends Controller
         return response()->json(Artist::orderBy('name')->get());
     }
 }
+

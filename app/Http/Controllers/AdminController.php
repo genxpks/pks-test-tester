@@ -277,3 +277,4 @@ class AdminController extends Controller
         return view('admin.confirm-delete', ['itemName' => $user->email, 'backUrl' => '/admin/users']);
     }
 }
+

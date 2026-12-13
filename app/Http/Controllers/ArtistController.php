@@ -20,3 +20,4 @@ class ArtistController extends Controller
         return view('artist-detail', compact('artist', 'songs'));
     }
 }
+

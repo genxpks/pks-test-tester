@@ -6,9 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'SoundWave - Music Website')</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/header.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/footer.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/soundwave-ui.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/music-card.css') }}">
     @stack('styles')
 </head>
@@ -108,3 +106,4 @@
     @stack('scripts')
 </body>
 </html>
+

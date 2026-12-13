@@ -97,3 +97,4 @@ class MusicController extends Controller
         return response()->download($filePath, basename($song->file));
     }
 }
+
