@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Song;
+use Illuminate\Http\Request;
+
+class HomeController extends Controller
+{
+    public function index()
+    {
+        $songs = Song::with(['artist', 'category'])
+            ->orderByDesc('id')
+            ->limit(16)
+            ->get();
+
+        return view('home', compact('songs'));
+    }
+
+    public function about()
+    {
+        return view('about');
+    }
+
+    public function contact(Request $request)
+    {
+        if ($request->isMethod('post')) {
+            $request->validate([
+                'name' => 'required|string|max:100',
+                'email' => 'required|email',
+                'message' => 'required|string|max:1000',
+            ]);
+
+            return back()->with('success', 'Thank you for contacting SoundWave!');
+        }
+
+        return view('contact');
+    }
+}
