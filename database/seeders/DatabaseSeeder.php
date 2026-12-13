@@ -42,6 +42,10 @@ class DatabaseSeeder extends Seeder
             ['id' => 6, 'category' => 'Jazz', 'disabled' => false],
             ['id' => 7, 'category' => 'Lo-fi', 'disabled' => true],
             ['id' => 8, 'category' => 'Indie', 'disabled' => false],
+            ['id' => 9, 'category' => 'V-Pop', 'disabled' => false],
+            ['id' => 10, 'category' => 'Ballad Việt', 'disabled' => false],
+            ['id' => 11, 'category' => 'Rap Việt', 'disabled' => false],
+            ['id' => 12, 'category' => 'Bolero / Trữ Tình', 'disabled' => false],
         ];
         foreach ($categories as $c) {
             Category::create($c);
@@ -63,6 +67,16 @@ class DatabaseSeeder extends Seeder
             ['id' => 13, 'name' => 'Lyra Sol', 'bio' => 'Latin-pop and dance crossover artist.', 'user_id' => 1, 'image' => 'uploads/artist_lyra.jpg'],
             ['id' => 14, 'name' => 'Vex Mercer', 'bio' => 'Classic rock and blues revivalist.', 'user_id' => 1, 'image' => 'uploads/artist_vex.jpg'],
             ['id' => 15, 'name' => 'Ivy Lane', 'bio' => 'Minimalist jazz-pop pianist and lyricist.', 'user_id' => 1, 'image' => 'uploads/artist_ivy.jpg'],
+            ['id' => 16, 'name' => 'Sơn Tùng M-TP', 'bio' => 'Ca sĩ, nhạc sĩ hàng đầu V-Pop với phong cách R&B và Pop hiện đại.', 'user_id' => 1, 'image' => 'uploads/vpop_sontung.jpg'],
+            ['id' => 17, 'name' => 'Hòa Minzy', 'bio' => 'Giọng ca nội lực nổi tiếng với các bản Ballad và dân gian đương đại.', 'user_id' => 1, 'image' => 'uploads/vpop_hoaminzy.jpg'],
+            ['id' => 18, 'name' => 'Đen Vâu', 'bio' => 'Rapper Việt Nam nổi bật với ca từ mộc mạc, gần gũi đời sống.', 'user_id' => 1, 'image' => 'uploads/vpop_denvau.jpg'],
+            ['id' => 19, 'name' => 'Mỹ Tâm', 'bio' => 'Họa mi tóc nâu của làng nhạc Việt với nhiều bản hit Pop Ballad.', 'user_id' => 1, 'image' => 'uploads/vpop_mytam.jpg'],
+            ['id' => 20, 'name' => 'Hoàng Thùy Linh', 'bio' => 'Nghệ sĩ tiên phong kết hợp âm nhạc dân gian Việt Nam và Pop/EDM.', 'user_id' => 1, 'image' => 'uploads/vpop_hoangthuylinh.jpg'],
+            ['id' => 21, 'name' => 'Bích Phương', 'bio' => 'Nữ ca sĩ V-Pop với loạt hit Pop Dance bắt tai và Ballad sâu lắng.', 'user_id' => 1, 'image' => 'uploads/vpop_bichphuong.jpg'],
+            ['id' => 22, 'name' => 'HIEUTHUHAI', 'bio' => 'Rapper thế hệ mới với phong cách Hip-Hop/Melodic Rap hiện đại.', 'user_id' => 1, 'image' => 'uploads/vpop_hieuthuhai.jpg'],
+            ['id' => 23, 'name' => 'Phan Mạnh Quỳnh', 'bio' => 'Nhạc sĩ, ca sĩ kể chuyện qua những bản nhạc phim và Ballad Việt.', 'user_id' => 1, 'image' => 'uploads/vpop_phanmanhquynh.jpg'],
+            ['id' => 24, 'name' => 'Vũ.', 'bio' => 'Hoàng tử Indie Việt với những giai điệu nhẹ nhàng, đầy hoài niệm.', 'user_id' => 1, 'image' => 'uploads/vpop_vucát.jpg'],
+            ['id' => 25, 'name' => 'tlinh', 'bio' => 'Nữ nghệ sĩ Gen Z nổi bật ở dòng nhạc R&B, Hip-Hop và Rap Việt.', 'user_id' => 1, 'image' => 'uploads/vpop_tlinh.jpg'],
         ];
         foreach ($artists as $a) {
             Artist::create($a);
@@ -105,15 +119,42 @@ class DatabaseSeeder extends Seeder
             ['id' => 34, 'title' => 'Iron Thunder', 'artist_id' => 14, 'category_id' => 5, 'image' => 'uploads/eminem.jpg', 'file' => 'uploads/Linkin Park - In the End (Lyrics).mp3', 'views' => 46, 'slug' => 'iron-thunder', 'featured' => false, 'lyrics' => 'Heavy drums like iron thunder.'],
             ['id' => 35, 'title' => 'Broken Echo', 'artist_id' => 8, 'category_id' => 8, 'image' => 'uploads/nonexistent_cover.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 8, 'slug' => 'broken-echo', 'featured' => false, 'lyrics' => 'Echoes across an empty hall.'],
             ['id' => 36, 'title' => 'Rock & Roll #1', 'artist_id' => 5, 'category_id' => 5, 'image' => 'uploads/song_crimson.jpg', 'file' => 'uploads/missing_track.mp3', 'views' => 5, 'slug' => 'rock-roll-1', 'featured' => false, 'lyrics' => 'Classic rock anthem number one.'],
+            // Vietnamese Music Catalog (26 tracks)
+            ['id' => 37, 'title' => 'Lạc Trôi', 'artist_id' => 16, 'category_id' => 9, 'image' => 'uploads/vpop_sontung.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 145, 'slug' => 'lac-troi', 'featured' => true, 'lyrics' => 'Người theo hương hoa mây mù giăng lối, làn sương khói phôi phai đưa bước ai xa rồi.'],
+            ['id' => 38, 'title' => 'Nơi Này Có Anh', 'artist_id' => 16, 'category_id' => 9, 'image' => 'uploads/vpop_sontung.jpg', 'file' => 'uploads/SoundHelix-Song-2.mp3', 'views' => 192, 'slug' => 'noi-nay-co-anh', 'featured' => true, 'lyrics' => 'Cầm tay anh dựa vai anh kề bên anh nơi này có anh.'],
+            ['id' => 39, 'title' => 'Chạy Ngay Đi', 'artist_id' => 16, 'category_id' => 9, 'image' => 'uploads/vpop_sontung.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 118, 'slug' => 'chay-ngay-di', 'featured' => false, 'lyrics' => 'Chạy ngay đi trước khi mọi điều dần tồi tệ hơn.'],
+            ['id' => 40, 'title' => 'Bắc Bling', 'artist_id' => 17, 'category_id' => 9, 'image' => 'uploads/vpop_hoaminzy.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 164, 'slug' => 'bac-bling', 'featured' => true, 'lyrics' => 'Mời về miền quan họ câu ca ngân vang khắp vùng.'],
+            ['id' => 41, 'title' => 'Thị Mầu', 'artist_id' => 17, 'category_id' => 9, 'image' => 'uploads/vpop_hoaminzy.jpg', 'file' => 'uploads/SoundHelix-Song-2.mp3', 'views' => 97, 'slug' => 'thi-mau', 'featured' => false, 'lyrics' => 'Ngân nga câu hát chèo vang lên giữa sân đình.'],
+            ['id' => 42, 'title' => 'Mang Tiền Về Cho Mẹ', 'artist_id' => 18, 'category_id' => 11, 'image' => 'uploads/vpop_denvau.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 210, 'slug' => 'mang-tien-ve-cho-me', 'featured' => true, 'lyrics' => 'Mang tiền về cho mẹ, đừng mang ưu phiền về cho mẹ.'],
+            ['id' => 43, 'title' => 'Hai Triệu Năm', 'artist_id' => 18, 'category_id' => 11, 'image' => 'uploads/vpop_denvau.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 134, 'slug' => 'hai-trieu-nam', 'featured' => false, 'lyrics' => 'Anh như con cáo và em như một cành nho xanh.'],
+            ['id' => 44, 'title' => 'Bài Này Chill Phết', 'artist_id' => 18, 'category_id' => 11, 'image' => 'uploads/vpop_denvau.jpg', 'file' => 'uploads/SoundHelix-Song-2.mp3', 'views' => 156, 'slug' => 'bai-nay-chill-phet', 'featured' => false, 'lyrics' => 'Em dạo này ổn không, còn đi làm ở công ty cũ.'],
+            ['id' => 45, 'title' => 'Đừng Hỏi Em', 'artist_id' => 19, 'category_id' => 10, 'image' => 'uploads/vpop_mytam.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 108, 'slug' => 'dung-hoi-em', 'featured' => false, 'lyrics' => 'Đừng hỏi em vì sao tình yêu lại phai màu theo thời gian.'],
+            ['id' => 46, 'title' => 'Hẹn Ước Từ Hư Vô', 'artist_id' => 19, 'category_id' => 10, 'image' => 'uploads/vpop_mytam.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 121, 'slug' => 'hen-uoc-tu-hu-vo', 'featured' => true, 'lyrics' => 'Như một lời hẹn ước từ hư vô ta tìm thấy nhau.'],
+            ['id' => 47, 'title' => 'See Tình', 'artist_id' => 20, 'category_id' => 9, 'image' => 'uploads/vpop_hoangthuylinh.jpg', 'file' => 'uploads/SoundHelix-Song-2.mp3', 'views' => 178, 'slug' => 'see-tinh', 'featured' => true, 'lyrics' => 'Tình tình tình tang tang tính, giây phút em gặp anh là biết em see tình.'],
+            ['id' => 48, 'title' => 'Để Mị Nói Cho Mà Nghe', 'artist_id' => 20, 'category_id' => 9, 'image' => 'uploads/vpop_hoangthuylinh.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 142, 'slug' => 'de-mi-noi-cho-ma-nghe', 'featured' => false, 'lyrics' => 'Mị còn trẻ, Mị còn muốn đi chơi giữa mùa xuân Tây Bắc.'],
+            ['id' => 49, 'title' => 'Đi Đu Đưa Đi', 'artist_id' => 21, 'category_id' => 9, 'image' => 'uploads/vpop_bichphuong.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 95, 'slug' => 'di-du-dua-di', 'featured' => false, 'lyrics' => 'Lúc đi hết mình lúc về hết buồn, đi đu đưa đi.'],
+            ['id' => 50, 'title' => 'Bùa Yêu', 'artist_id' => 21, 'category_id' => 9, 'image' => 'uploads/vpop_bichphuong.jpg', 'file' => 'uploads/SoundHelix-Song-2.mp3', 'views' => 112, 'slug' => 'bua-yeu', 'featured' => false, 'lyrics' => 'Yêu hay không yêu nói một lời thôi.'],
+            ['id' => 51, 'title' => 'Ngủ Một Mình', 'artist_id' => 22, 'category_id' => 11, 'image' => 'uploads/vpop_hieuthuhai.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 169, 'slug' => 'ngu-mot-minh', 'featured' => true, 'lyrics' => 'Đêm nay anh không muốn ngủ một mình giữa thành phố đông người.'],
+            ['id' => 52, 'title' => 'Không Thể Say', 'artist_id' => 22, 'category_id' => 11, 'image' => 'uploads/vpop_hieuthuhai.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 138, 'slug' => 'khong-the-say', 'featured' => false, 'lyrics' => 'Uống bao nhiêu ly cũng không thể say để quên được em.'],
+            ['id' => 53, 'title' => 'Có Chàng Trai Viết Lên Cây', 'artist_id' => 23, 'category_id' => 10, 'image' => 'uploads/vpop_phanmanhquynh.jpg', 'file' => 'uploads/SoundHelix-Song-2.mp3', 'views' => 185, 'slug' => 'co-chang-trai-viet-len-cay', 'featured' => true, 'lyrics' => 'Có chàng trai viết lên cây lời yêu thương cô gái ấy.'],
+            ['id' => 54, 'title' => 'Hà Nội Xịn', 'artist_id' => 23, 'category_id' => 10, 'image' => 'uploads/vpop_phanmanhquynh.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 74, 'slug' => 'ha-noi-xin', 'featured' => false, 'lyrics' => 'Góc phố thu vàng nhớ mùi hoa sữa nồng nàn.'],
+            ['id' => 55, 'title' => 'Lạ Lùng', 'artist_id' => 24, 'category_id' => 8, 'image' => 'uploads/vpop_vucát.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 149, 'slug' => 'la-lung', 'featured' => false, 'lyrics' => 'Kìa màn đêm hiu hắt, nhẹ nhàng vương đôi mắt.'],
+            ['id' => 56, 'title' => 'Bước Qua Mùa Cô Đơn', 'artist_id' => 24, 'category_id' => 8, 'image' => 'uploads/vpop_vucát.jpg', 'file' => 'uploads/SoundHelix-Song-2.mp3', 'views' => 131, 'slug' => 'buoc-qua-mua-co-don', 'featured' => false, 'lyrics' => 'Mùa thu rơi nhẹ trên vai bước qua mùa cô đơn.'],
+            ['id' => 57, 'title' => 'Nếu Lúc Đó', 'artist_id' => 25, 'category_id' => 11, 'image' => 'uploads/vpop_tlinh.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 162, 'slug' => 'neu-luc-do', 'featured' => true, 'lyrics' => 'Nếu lúc đó em không buông tay thì chuyện mình đã khác.'],
+            ['id' => 58, 'title' => 'Ghé Qua', 'artist_id' => 25, 'category_id' => 8, 'image' => 'uploads/vpop_tlinh.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 89, 'slug' => 'ghe-qua', 'featured' => false, 'lyrics' => 'Chiều hoàng hôn ghé qua con dốc nhỏ bình yên.'],
+            ['id' => 59, 'title' => 'Cắt Đôi Nỗi Sầu', 'artist_id' => 21, 'category_id' => 9, 'image' => 'uploads/vpop_mono.jpg', 'file' => 'uploads/SoundHelix-Song-2.mp3', 'views' => 116, 'slug' => 'cat-doi-noi-sau', 'featured' => false, 'lyrics' => 'Anh cắt đôi nỗi sầu, anh tự tay cắt đi cả bóng hình em.'],
+            ['id' => 60, 'title' => 'Em Gái Mưa', 'artist_id' => 17, 'category_id' => 10, 'image' => 'uploads/vpop_erik.jpg', 'file' => 'uploads/SoundHelix-Song-3.mp3', 'views' => 93, 'slug' => 'em-gai-mua', 'featured' => false, 'lyrics' => 'Mưa trôi cả bầu trời nắng, trượt theo những nỗi buồn.'],
+            ['id' => 61, 'title' => 'Tình Đầu Quá Chén', 'artist_id' => 22, 'category_id' => 9, 'image' => 'uploads/vpop_amee.jpg', 'file' => 'uploads/corrupted_vpop.mp3', 'views' => 67, 'slug' => 'tinh-dau-qua-chen', 'featured' => false, 'lyrics' => 'Tình đầu như ly rượu đầy khiến ta say quên lối về.'],
+            ['id' => 62, 'title' => 'Duyên Phận (Bolero)', 'artist_id' => 19, 'category_id' => 12, 'image' => 'uploads/vpop_trucnhan.jpg', 'file' => 'uploads/SoundHelix-Song-1.mp3', 'views' => 84, 'slug' => 'duyen-phan-bolero', 'featured' => false, 'lyrics' => 'Phận là con gái chưa một lần yêu ai nhìn về tương lai.'],
         ];
         foreach ($songs as $s) {
             Song::create(array_merge(['user_id' => 1], $s));
         }
 
         $favs = [
-            [1, 3], [1, 10], [1, 12], [1, 18],
-            [3, 2], [3, 3], [3, 14],
-            [4, 10], [4, 18], [5, 11], [6, 13], [7, 16],
+            [1, 3], [1, 10], [1, 38], [1, 42],
+            [3, 2], [3, 3], [3, 37],
+            [4, 10], [4, 47], [5, 51], [6, 53], [7, 55],
         ];
         foreach ($favs as [$uid, $sid]) {
             Favorite::create(['user_id' => $uid, 'song_id' => $sid]);
@@ -124,12 +165,12 @@ class DatabaseSeeder extends Seeder
             ['song_id' => 3, 'user_id' => 4, 'user_name' => 'minhanh', 'comment' => 'Listening to this on repeat all day.'],
             ['song_id' => 10, 'user_id' => 5, 'user_name' => 'hoangnam', 'comment' => 'The synth bassline in Midnight Pulse hits hard!'],
             ['song_id' => 10, 'user_id' => 6, 'user_name' => 'linhchi', 'comment' => 'Best night drive track on SoundWave.'],
-            ['song_id' => 12, 'user_id' => 7, 'user_name' => 'quocbao', 'comment' => 'Neon Velvet has amazing production quality.'],
-            ['song_id' => 18, 'user_id' => 8, 'user_name' => 'thutrang', 'comment' => 'Classic EDM vibes, never gets old.'],
-            ['song_id' => 11, 'user_id' => 9, 'user_name' => 'ducmanh', 'comment' => 'Awesome guitar riff!'],
-            ['song_id' => 14, 'user_id' => 10, 'user_name' => 'khanhvy', 'comment' => 'Starlight Drift is perfect for late night coding.'],
-            ['song_id' => 2, 'user_id' => 3, 'user_name' => 'John', 'comment' => 'Energy is off the charts!'],
-            ['song_id' => 13, 'user_id' => 4, 'user_name' => 'minhanh', 'comment' => 'Soothing jazz track for rainy afternoons.'],
+            ['song_id' => 38, 'user_id' => 7, 'user_name' => 'quocbao', 'comment' => 'Nghe lại Nơi Này Có Anh vẫn thấy bồi hồi như ngày đầu!'],
+            ['song_id' => 42, 'user_id' => 8, 'user_name' => 'thutrang', 'comment' => 'Nhạc Đen Vâu câu nào cũng thấm, nghe mãi không chán.'],
+            ['song_id' => 47, 'user_id' => 9, 'user_name' => 'ducmanh', 'comment' => 'Giai điệu See Tình bắt tai cực kỳ!'],
+            ['song_id' => 53, 'user_id' => 10, 'user_name' => 'khanhvy', 'comment' => 'Nhạc Phan Mạnh Quỳnh luôn mang lại cảm xúc sâu lắng.'],
+            ['song_id' => 55, 'user_id' => 3, 'user_name' => 'John', 'comment' => 'Lạ Lùng nghe buổi tối chill hết nấc.'],
+            ['song_id' => 57, 'user_id' => 4, 'user_name' => 'minhanh', 'comment' => 'Giọng tlinh bài này quá cảm xúc.'],
         ];
         foreach ($comments as $cm) {
             Comment::create($cm);
